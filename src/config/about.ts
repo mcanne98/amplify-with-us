@@ -5,7 +5,7 @@
 import { site } from './site';
 
 export const founderMessage = {
-  approvedForPublication: false,
+  approvedForPublication: true, // approved by the founder, December 6, 2026
   heading: 'Progress begins with possibility.',
   paragraphs: [
     'I believe the greatest opportunities in technology are not defined by the technology itself, but by what it enables people and businesses to achieve.',

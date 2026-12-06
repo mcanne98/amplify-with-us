@@ -18,7 +18,7 @@ Defined once in `src/config/site.ts` and reused everywhere:
 
 ## Logo: Ribbon A
 
-**Status: interim assets, production originals still required.** No standalone original Ribbon A file (SVG or high-resolution PNG) was found in the repository or source materials. The two other logo files located (`Amplify Intelligence Logo.png`, `Glossy Blue-to-Violet Ribbon A.png`) belong to the superseded blue/violet identity and are not used.
+**Status: extracted assets approved by the founder for launch (December 6, 2026); replace with original artwork when available.** No standalone original Ribbon A file (SVG or high-resolution PNG) was found in the repository or source materials. The two other logo files located (`Amplify Intelligence Logo.png`, `Glossy Blue-to-Violet Ribbon A.png`) belong to the superseded blue/violet identity and are not used.
 
 The website therefore uses variants **extracted, not redrawn,** from the approved palette sheet by `scripts/extract-logos.mjs`:
 

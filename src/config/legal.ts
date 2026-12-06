@@ -4,6 +4,7 @@
  * launch; set `reviewed: true` and update `lastUpdated` once approved (docs/DEPLOYMENT.md).
  */
 export const legal = {
-  reviewed: false,
+  // Approved for publication by the founder on December 6, 2026.
+  reviewed: true,
   lastUpdated: 'December 6, 2026',
 } as const;
