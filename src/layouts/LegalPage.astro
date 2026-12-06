@@ -1,0 +1,29 @@
+---
+import PageHero from '../components/PageHero.astro';
+import { legal } from '../config/legal';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  path: string;
+}
+const { title, heading, description, path } = Astro.props;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: heading, href: path },
+];
+---
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
+  <PageHero eyebrow="Legal" title={heading} breadcrumbs={breadcrumbs}>
+    <p>Last updated: {legal.lastUpdated}</p>
+  </PageHero>
+  <section class="section surface-white">
+    <div class="container">
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

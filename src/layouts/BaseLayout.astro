@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { site } from '../config/site';
+import { absolute, breadcrumbLd, jsonLd, organizationLd, routePath, websiteLd, type Crumb } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Additional JSON-LD objects for this page. */
+  structuredData?: unknown[];
+  breadcrumbs?: Crumb[];
+  image?: string;
+  imageAlt?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  structuredData = [],
+  breadcrumbs,
+  image = site.ogImage,
+  imageAlt = 'Amplify Intelligence — Advise. Transform. Empower.',
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+
+const path = routePath(Astro.url);
+const canonical = absolute(path);
+const ld = [organizationLd(), ...(path === '/' ? [websiteLd()] : []), ...(breadcrumbs ? [breadcrumbLd(breadcrumbs)] : []), ...structuredData];
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#191D26" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute(image)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absolute(image)} />
+
+    <slot name="head" />
+    {ld.map((d) => <script type="application/ld+json" set:html={jsonLd(d)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

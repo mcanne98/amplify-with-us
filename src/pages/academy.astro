@@ -1,0 +1,158 @@
+---
+import ContactSection from '../components/ContactSection.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { EMPOWER_INTERESTS } from '../../shared/forms';
+import { getOffering } from '../config/services';
+import { academyIsExternal, emails, site } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const empower = getOffering('empower');
+const academyArea = empower.areas.find((a) => a.title === 'Academy')!;
+const enablementArea = empower.areas.find((a) => a.title === 'Enablement')!;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Academy', href: '/academy' },
+];
+const audiences = ['Individuals', 'Professionals', 'Leaders', 'Organizations'];
+---
+<BaseLayout
+  title="Amplify Academy | Learning & Professional Development"
+  description="Amplify Academy is the learning initiative of Amplify Intelligence: accessible, practical and structured digital learning in technology literacy, artificial intelligence and professional development."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero eyebrow="Amplify Academy" title="Invest in knowledge. Unlock potential." tagline="Knowledge into capability. Capability into progress." breadcrumbs={breadcrumbs} mark>
+    <p>
+      Meaningful transformation begins with people. Amplify Academy is our dedicated learning initiative, designed to bridge the gap between technological advancement and human capability through accessible, practical and structured digital learning experiences.
+    </p>
+    <div class="btn-row" slot="actions">
+      {
+        academyIsExternal ? (
+          <a class="btn" href={site.academyUrl} target="_blank" rel="noopener" data-track="academy_click" data-track-label="academy_page">
+            Visit the Academy platform
+            <Icon name="external" size={18} class="arrow" />
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        ) : (
+          <a class="btn" href="#academy-interest" data-track="cta_click" data-track-label="academy_interest">
+            Register your interest
+            <Icon name="arrow" size={18} class="arrow" />
+          </a>
+        )
+      }
+      <a class="btn btn--outline" href="/services/empower">Academy & Enablement services</a>
+    </div>
+  </PageHero>
+
+  <section class="section surface-white" aria-labelledby="approach-title">
+    <div class="container split">
+      <div data-reveal>
+        <p class="eyebrow">Our approach to learning</p>
+        <h2 id="approach-title">Learning that can be applied.</h2>
+      </div>
+      <div class="reveal-d1" data-reveal>
+        <p class="lead approach-lead">
+          Our approach to learning focuses on developing knowledge that can be applied in the workplace and throughout a professional career.
+        </p>
+        <p>We believe learning should go beyond understanding concepts. It should empower people to apply knowledge, improve performance and unlock their potential.</p>
+        <p>Amplify Academy is designed for:</p>
+        <ul class="tags" role="list">{audiences.map((a) => <li>{a}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-light" aria-labelledby="focus-title">
+    <div class="container">
+      <SectionHeading eyebrow="Learning focus" id="focus-title" title="What Amplify Academy is being built to offer." intro="The areas our learning initiative focuses on, as part of our Academy & Enablement offering." />
+      <div class="grid grid-2">
+        {
+          [academyArea, enablementArea].map((area, i) => (
+            <article class:list={['focus', `reveal-d${i}`]} data-reveal>
+              <h3>{area.title}</h3>
+              <p>{area.description}</p>
+              <ul class="check-list" role="list">
+                {area.capabilities.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-dark" aria-labelledby="platform-title">
+    <div class="container split">
+      <div data-reveal>
+        <p class="eyebrow">The Academy platform</p>
+        <h2 id="platform-title">A dedicated home for learning.</h2>
+      </div>
+      <div class="reveal-d1" data-reveal>
+        <p class="lead">Learning modules, course content and enrolment will reside on the separate Amplify Academy platform.</p>
+        {
+          academyIsExternal ? (
+            <p>
+              <a class="text-link" href={site.academyUrl} target="_blank" rel="noopener" data-track="academy_click">
+                Visit the Amplify Academy platform
+                <Icon name="external" size={18} class="arrow" />
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </p>
+          ) : (
+            <p>
+              The platform is not yet open to learners. If you would like to hear when it becomes available, or you are exploring a learning program for your organization, please share your interest below.
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactSection
+    id="academy-interest"
+    eyebrow="Academy inquiries"
+    heading="Let's unlock your potential."
+    body="Whether you are investing in your own professional development or building the capabilities of your organization, we would love to understand your learning objectives."
+    email={emails.academy}
+    formId="academy"
+    options={EMPOWER_INTERESTS}
+    optionsLabel="Area of interest"
+    button="Start Your Learning Journey"
+    formLabel="Amplify Academy inquiry form"
+  />
+</BaseLayout>
+
+<style>
+  .approach-lead {
+    color: var(--brand-graphite);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tags li {
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: var(--brand-graphite);
+    color: var(--brand-mist);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .focus {
+    height: 100%;
+    padding: clamp(1.6rem, 1.2rem + 1vw, 2.25rem);
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-top: 3px solid var(--brand-graphite);
+    border-radius: var(--radius);
+  }
+  .focus > p {
+    color: var(--carbon-muted);
+  }
+</style>

@@ -1,4 +1,12 @@
 node_modules/
+dist/
+.astro/
 .wrangler/
 .dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
 .DS_Store
+coverage/
+.smtp-sink/

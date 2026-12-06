@@ -1,0 +1,26 @@
+---
+import PageHero from '../../components/PageHero.astro';
+import { MESSAGES } from '../../../shared/forms';
+import { contactDirectory } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Inquiry not sent | Amplify Intelligence" description="Your inquiry could not be submitted." noindex>
+  <PageHero eyebrow="Inquiry not sent" title="We couldn't submit your inquiry.">
+    <p>{MESSAGES.error}</p>
+    <p>Please use your browser's back button to return to the form; or email the relevant team directly:</p>
+    <ul class="direct" slot="actions">
+      {contactDirectory.map((d) => <li>{d.title}: <a href={`mailto:${d.email}`}>{d.email}</a></li>)}
+    </ul>
+  </PageHero>
+</BaseLayout>
+
+<style>
+  .direct {
+    margin-top: 1.5rem;
+    color: var(--mist-muted);
+  }
+  .direct a {
+    color: var(--brand-momentum-green);
+    font-weight: 650;
+  }
+</style>

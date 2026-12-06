@@ -1,0 +1,92 @@
+---
+import { academyHref, academyIsExternal } from '../config/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  /** Heading id, unique per page. */
+  id?: string;
+}
+const { eyebrow = 'Amplify Academy', title = 'Invest in knowledge. Unlock potential.', id = 'academy-title' } = Astro.props;
+---
+<section class="academy section surface-light" aria-labelledby={id}>
+  <div class="container academy__inner">
+    <div class="academy__panel" data-reveal>
+      <img src="/brand/ribbon-a-momentum-green.webp" width="141" height="105" alt="" loading="lazy" decoding="async" />
+      <p class="academy__panel-label">Amplify Academy</p>
+      <p class="academy__panel-line">Knowledge into capability.<br />Capability into progress.</p>
+    </div>
+    <div data-reveal class="reveal-d1">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id={id}>{title}</h2>
+      <slot />
+      <div class="btn-row">
+        <a
+          class="btn btn--dark"
+          href={academyHref}
+          target={academyIsExternal ? '_blank' : undefined}
+          rel={academyIsExternal ? 'noopener' : undefined}
+          data-track="academy_click"
+        >
+          Explore the Academy
+          {academyIsExternal ? <Icon name="external" size={18} class="arrow" /> : <Icon name="arrow" size={18} class="arrow" />}
+          {academyIsExternal && <span class="visually-hidden"> (opens in a new tab)</span>}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .academy__inner {
+    display: grid;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .academy__inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+  .academy__panel {
+    position: relative;
+    padding: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-radius: calc(var(--radius) * 1.4);
+    background: var(--brand-graphite);
+    color: var(--brand-mist);
+    overflow: hidden;
+  }
+  .academy__panel::after {
+    content: '';
+    position: absolute;
+    right: -20%;
+    bottom: -30%;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(182 237 121 / 0.22), transparent 65%);
+  }
+  .academy__panel img {
+    margin-bottom: 2.5rem;
+  }
+  .academy__panel-label {
+    margin: 0 0 0.5rem;
+    font-size: var(--step--1);
+    font-weight: 750;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brand-momentum-green);
+  }
+  .academy__panel-line {
+    position: relative;
+    margin: 0;
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .academy :global(.btn-row) {
+    margin-top: 2rem;
+  }
+</style>

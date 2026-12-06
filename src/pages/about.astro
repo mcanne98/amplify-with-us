@@ -1,0 +1,224 @@
+---
+import BrandPhilosophy from '../components/BrandPhilosophy.astro';
+import ContactSection from '../components/ContactSection.astro';
+import FounderMessage from '../components/FounderMessage.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { FOUNDER_REASONS } from '../../shared/forms';
+import { purpose, story, values } from '../config/about';
+import { emails, site } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About Us', href: '/about' },
+];
+---
+<BaseLayout
+  title="About Us | Amplify Intelligence"
+  description="Learn why Amplify Intelligence was founded, the meaning behind our name, and the purpose, vision, mission and values that guide our advisory, transformation and learning work."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero eyebrow="About Amplify Intelligence" title="Intelligence with purpose. Transformation with impact." breadcrumbs={breadcrumbs} mark>
+    <p>We believe meaningful transformation begins with the right direction, the right technology and the right capabilities.</p>
+  </PageHero>
+
+  <!-- Our story -->
+  <section class="section surface-white" aria-labelledby="story-title">
+    <div class="container split">
+      <div data-reveal>
+        <p class="eyebrow">Our story</p>
+        <h2 id="story-title">{story.heading}</h2>
+      </div>
+      <div class="story reveal-d1" data-reveal>
+        {story.paragraphs.map((p, i) => <p class:list={{ 'story__first': i === 0, 'story__last': i === story.paragraphs.length - 1 }}>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Meaning of the name -->
+  <section class="section surface-dark" aria-labelledby="name-title">
+    <div class="container">
+      <SectionHeading eyebrow="The meaning behind our name" id="name-title" title="More than a name. A purpose." />
+      <div class="grid grid-2 name-grid">
+        <article class="name-card" data-reveal>
+          <p class="name-card__word">Amplify</p>
+          <p>To strengthen capabilities, expand possibilities and unlock human potential.</p>
+        </article>
+        <article class="name-card reveal-d1" data-reveal>
+          <p class="name-card__word">Intelligence</p>
+          <p>To bring together knowledge, experience, insight and technology to create meaningful outcomes.</p>
+        </article>
+      </div>
+      <div class="name-close" data-reveal>
+        <p>Together, these principles define our approach to business transformation.</p>
+        <p class="name-close__signature">{site.signature}</p>
+        <p>We exist to help businesses move forward, leaders lead with confidence and individuals realize their full potential.</p>
+        <p class="name-close__final">Because the future is not simply about what technology can do. It is about what we can achieve together.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Purpose, vision, mission -->
+  <section class="section surface-light" aria-labelledby="purpose-title">
+    <div class="container">
+      <SectionHeading eyebrow="What guides us" id="purpose-title" title="Purpose, vision and mission." />
+      <div class="grid grid-3">
+        {
+          purpose.map((p, i) => (
+            <article class:list={['pvm', `reveal-d${i}`]} data-reveal>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section surface-white" aria-labelledby="values-title">
+    <div class="container">
+      <SectionHeading eyebrow="Our values" id="values-title" title="The principles behind every engagement." />
+      <ol class="values" role="list">
+        {
+          values.map((v, i) => (
+            <li class={`reveal-d${i % 3}`} data-reveal>
+              <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <FounderMessage />
+
+  <ContactSection
+    id="connect"
+    eyebrow="Connect with our founder"
+    heading="Great possibilities begin with a conversation."
+    body="Interested in exploring a partnership, sharing an idea or learning more about Amplify Intelligence? We would love to hear from you."
+    email={emails.founder}
+    formId="founder"
+    variant="founder"
+    options={FOUNDER_REASONS}
+    optionsLabel="Reason for connecting"
+    button="Connect With Our Founder"
+    formLabel="Connect with our founder form"
+  />
+
+  <BrandPhilosophy closing={site.tagline} label="Our brand philosophy" />
+</BaseLayout>
+
+<style>
+  .story p {
+    font-size: var(--step-1);
+    color: var(--carbon-muted);
+  }
+  .story .story__first {
+    font-size: var(--step-2);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    color: var(--brand-graphite);
+  }
+  .story .story__last {
+    margin: 0;
+    font-weight: 750;
+    color: var(--brand-graphite);
+  }
+  .name-card {
+    padding: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius);
+    background: var(--brand-carbon);
+  }
+  .name-card__word {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
+    font-weight: 780;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--brand-momentum-green);
+  }
+  .name-card p:last-child {
+    margin: 0;
+    font-size: var(--step-1);
+    color: var(--mist-muted);
+  }
+  .name-close {
+    max-width: 46rem;
+    margin-top: 3rem;
+    font-size: var(--step-1);
+    color: var(--mist-muted);
+  }
+  .name-close__signature {
+    font-size: var(--step-3);
+    font-weight: 760;
+    letter-spacing: -0.03em;
+    color: var(--brand-mist);
+  }
+  .name-close__final {
+    margin: 0;
+    font-weight: 650;
+    color: var(--brand-mist);
+  }
+  .pvm {
+    height: 100%;
+    padding: clamp(1.6rem, 1.2rem + 1vw, 2.25rem);
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-top: 3px solid var(--brand-graphite);
+    border-radius: var(--radius);
+  }
+  .pvm h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.75rem;
+  }
+  .pvm p {
+    margin: 0;
+    font-size: 1.06rem;
+    color: var(--carbon-muted);
+  }
+  .values {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-light);
+  }
+  @media (min-width: 760px) {
+    .values {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .values {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .values li {
+    padding: 1.75rem 1.5rem 1.75rem 0;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .values span {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--carbon-muted);
+  }
+  .values h3 {
+    font-size: var(--step-2);
+    margin-bottom: 0.4rem;
+  }
+  .values p {
+    margin: 0;
+    color: var(--carbon-muted);
+  }
+</style>

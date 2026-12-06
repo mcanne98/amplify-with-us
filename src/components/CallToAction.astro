@@ -1,0 +1,50 @@
+---
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+import MomentumLines from './MomentumLines.astro';
+
+interface Props {
+  title?: string;
+  buttonLabel?: string;
+  href?: string;
+}
+const { title = "Let's amplify what's possible.", buttonLabel = site.primaryCta.label, href = site.primaryCta.href } = Astro.props;
+---
+<section class="cta section surface-carbon" aria-labelledby="cta-title">
+  <MomentumLines />
+  <div class="container cta__inner" data-reveal>
+    <div>
+      <h2 id="cta-title">{title}</h2>
+      <div class="cta__body"><slot /></div>
+    </div>
+    <a class="btn" href={href} data-track="cta_click" data-track-label="closing">
+      {buttonLabel}<Icon name="arrow" size={18} class="arrow" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta__inner {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+  }
+  @media (min-width: 900px) {
+    .cta__inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4rem;
+    }
+  }
+  .cta h2 {
+    max-width: 22ch;
+  }
+  .cta__body {
+    max-width: 44rem;
+    font-size: var(--step-1);
+    color: var(--mist-muted);
+  }
+  .cta__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

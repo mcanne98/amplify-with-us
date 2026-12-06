@@ -1,0 +1,128 @@
+---
+import { offerings } from '../config/services';
+import { site } from '../config/site';
+---
+<div class="journey">
+  <ol class="journey__steps" role="list">
+    {
+      offerings.map((o, i) => (
+        <li class:list={['journey__step', `reveal-d${i + 1}`]} data-reveal>
+          <span class="journey__index" aria-hidden="true">{o.number}</span>
+          <p class="journey__label">{o.label}</p>
+          <h3>{o.journey.statement}</h3>
+          <p class="journey__summary">{o.journey.summary}</p>
+          <a class="journey__link" href={o.slug}>
+            {o.title}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="journey__outcome" data-reveal>
+    <p class="journey__outcome-label">The outcome</p>
+    <p class="journey__outcome-title">Sustainable Business Transformation</p>
+    <p class="journey__outcome-sub">{site.supporting}</p>
+  </div>
+  <p class="journey__note">Our offerings are complementary. You can engage with any one of them on its own, or bring them together.</p>
+</div>
+
+<style>
+  .journey__steps {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  @media (min-width: 900px) {
+    .journey__steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    /* Rising connector echoing the Ribbon A arrow */
+    .journey__steps::before {
+      content: '';
+      position: absolute;
+      left: 8%;
+      right: 4%;
+      top: 2.45rem;
+      height: 2px;
+      background: linear-gradient(90deg, rgb(182 237 121 / 0.15), var(--brand-momentum-green));
+    }
+  }
+  .journey__step {
+    position: relative;
+    padding: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--brand-graphite);
+  }
+  .journey__index {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--brand-momentum-green);
+    color: var(--brand-graphite);
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .journey__label {
+    margin: 0 0 0.35rem;
+    font-size: var(--step--1);
+    font-weight: 750;
+    letter-spacing: 0.18em;
+    color: var(--brand-momentum-green);
+  }
+  .journey__step h3 {
+    font-size: var(--step-2);
+    margin-bottom: 0.5rem;
+  }
+  .journey__summary {
+    color: var(--muted);
+  }
+  .journey__link {
+    font-size: 0.9rem;
+    font-weight: 650;
+    color: var(--brand-mist);
+  }
+  .journey__outcome {
+    position: relative;
+    margin-top: 1.25rem;
+    padding: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    text-align: center;
+    border-radius: var(--radius);
+    background: var(--brand-momentum-green);
+    color: var(--brand-graphite);
+    --focus: var(--brand-graphite);
+  }
+  .journey__outcome-label {
+    margin: 0 0 0.4rem;
+    font-size: var(--step--1);
+    font-weight: 750;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .journey__outcome-title {
+    margin: 0 0 0.35rem;
+    font-size: var(--step-3);
+    font-weight: 780;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .journey__outcome-sub {
+    margin: 0;
+    font-weight: 600;
+  }
+  .journey__note {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+</style>

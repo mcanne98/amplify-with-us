@@ -1,0 +1,86 @@
+---
+import Breadcrumbs, { type Crumb } from './Breadcrumbs.astro';
+import MomentumLines from './MomentumLines.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  tagline?: string;
+  breadcrumbs?: Crumb[];
+  /** Show the Momentum Green Ribbon A as a supporting brand mark. */
+  mark?: boolean;
+}
+const { eyebrow, title, tagline, breadcrumbs, mark = false } = Astro.props;
+---
+<section class="page-hero section surface-dark">
+  <MomentumLines />
+  <div class="container page-hero__inner">
+    <div class="page-hero__text">
+      {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      {tagline && <p class="page-hero__tagline">{tagline}</p>}
+      <div class="page-hero__body"><slot /></div>
+      <slot name="actions" />
+    </div>
+    {
+      mark && (
+        <div class="page-hero__mark" aria-hidden="true">
+          <img src="/brand/ribbon-a-momentum-green.webp" width="282" height="210" alt="" loading="eager" decoding="async" />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) clamp(4rem, 2.5rem + 6vw, 7.5rem);
+  }
+  .page-hero__inner {
+    position: relative;
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .page-hero__inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+  .page-hero__text {
+    max-width: 50rem;
+  }
+  .page-hero h1 {
+    font-size: var(--step-5);
+  }
+  .page-hero__tagline {
+    margin-bottom: 1.25rem;
+    font-size: var(--step-2);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: var(--brand-momentum-green);
+  }
+  .page-hero__body {
+    max-width: 42rem;
+    font-size: var(--step-1);
+    color: var(--mist-muted);
+  }
+  .page-hero__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .page-hero :global(.btn-row) {
+    margin-top: 2.25rem;
+  }
+  .page-hero__mark {
+    display: none;
+  }
+  @media (min-width: 960px) {
+    .page-hero__mark {
+      display: block;
+      width: 240px;
+      opacity: 0.95;
+    }
+  }
+</style>

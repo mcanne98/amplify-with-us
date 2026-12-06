@@ -1,0 +1,116 @@
+---
+import { footerNav } from '../config/navigation';
+import { site } from '../config/site';
+import BrandLogo from './BrandLogo.astro';
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer surface-dark">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <BrandLogo variant="mist" height={40} />
+        <p class="signature">{site.signature}</p>
+        <p class="muted">{site.tagline}</p>
+      </div>
+
+      <nav aria-labelledby="footer-company">
+        <h2 id="footer-company">Company</h2>
+        <ul role="list">{footerNav.company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+
+      <nav aria-labelledby="footer-services">
+        <h2 id="footer-services">Our Services</h2>
+        <ul role="list">{footerNav.services.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+
+      <div>
+        <h2 id="footer-connect">Connect</h2>
+        <ul role="list" aria-labelledby="footer-connect">
+          {footerNav.connect.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__base">
+      <p>
+        &copy; <span data-year>{year}</span> Amplify Intelligence. All rights reserved.
+      </p>
+      <ul role="list" aria-label="Legal">
+        {footerNav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem) 2rem;
+    border-top: 1px solid var(--line-dark);
+    background: var(--graphite-deep);
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 720px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-footer__grid {
+      grid-template-columns: 1.6fr 1fr 1.4fr 1.1fr;
+    }
+  }
+  .site-footer h2 {
+    margin: 0 0 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand-momentum-green);
+  }
+  .site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .site-footer a {
+    color: var(--mist-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .site-footer a:hover {
+    color: var(--brand-mist);
+    text-decoration: underline;
+  }
+  .site-footer__brand :global(.brand-logo) {
+    color: var(--brand-mist);
+  }
+  .signature {
+    margin: 1.4rem 0 0.2rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .site-footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.88rem;
+    color: var(--mist-muted);
+  }
+  .site-footer__base p {
+    margin: 0;
+  }
+  .site-footer__base ul {
+    display: flex;
+    gap: 1.5rem;
+  }
+</style>

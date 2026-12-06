@@ -1,0 +1,15 @@
+---
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found | Amplify Intelligence" description="The page you are looking for could not be found." noindex>
+  <PageHero eyebrow="404 — Page not found" title="This page has moved forward without us." mark>
+    <p>The page you are looking for doesn't exist or may have been moved. Here are some places to continue:</p>
+    <div class="btn-row" slot="actions">
+      <a class="btn" href="/">Go to the homepage<Icon name="arrow" size={18} class="arrow" /></a>
+      <a class="btn btn--outline" href="/services">Explore Our Services</a>
+      <a class="btn btn--outline" href="/contact">Start a Conversation</a>
+    </div>
+  </PageHero>
+</BaseLayout>

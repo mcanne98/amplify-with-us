@@ -1,0 +1,174 @@
+---
+import CallToAction from '../components/CallToAction.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { INSIGHT_CATEGORIES } from '../content.config';
+import { formatDate, getPublishedInsights, readingTime } from '../lib/insights';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = await getPublishedInsights();
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Insights', href: '/insights' },
+];
+const categoryText: Record<(typeof INSIGHT_CATEGORIES)[number], string> = {
+  'Strategy & Leadership': 'Direction, decision-making and leading through change.',
+  'Technology & Transformation': 'Modernization, architecture and how organizations evolve.',
+  'Intelligence & Automation': 'Practical, responsible adoption of artificial intelligence and automation.',
+  'Learning & Enablement': 'Building capability in people, teams and organizations.',
+  'Emerging Trends': 'Developments shaping how businesses operate and compete.',
+};
+---
+<BaseLayout
+  title="Insights | Amplify Intelligence"
+  description="Perspectives on leadership, technology, artificial intelligence, innovation and business transformation for business leaders and professionals."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero eyebrow="Amplify Insights" title="Perspectives that move you forward." breadcrumbs={breadcrumbs}>
+    <p>Explore perspectives on leadership, technology, intelligence, innovation and business transformation.</p>
+    <p>
+      Our Insights initiative is designed to help business leaders and professionals understand an evolving world, explore emerging opportunities and make informed decisions.
+    </p>
+  </PageHero>
+
+  {
+    posts.length > 0 ? (
+      <section class="section surface-light" aria-labelledby="latest-title">
+        <div class="container">
+          <SectionHeading eyebrow="Latest perspectives" id="latest-title" title="Recent insights." />
+          <ul class="grid grid-3 posts" role="list">
+            {posts.map((post) => (
+              <li>
+                <article class="post-card" data-reveal>
+                  <p class="post-card__cat">{post.data.category}</p>
+                  <h3>
+                    <a href={`/insights/${post.id}`}>{post.data.title}</a>
+                  </h3>
+                  <p>{post.data.description}</p>
+                  <p class="post-card__meta">
+                    <time datetime={post.data.publishDate.toISOString()}>{formatDate(post.data.publishDate)}</time> · {readingTime(post.body)} min read
+                  </p>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ) : (
+      <section class="section surface-light" aria-labelledby="coming-title">
+        <div class="container split">
+          <div data-reveal>
+            <p class="eyebrow">Coming soon</p>
+            <h2 id="coming-title">Perspectives and resources, added over time.</h2>
+          </div>
+          <div class="reveal-d1" data-reveal>
+            <p class="lead">
+              We are preparing practical perspectives for business leaders, technology executives and professionals. New insights and resources will be published here as they become available.
+            </p>
+            <p>In the meantime, if a topic below is on your mind, we would welcome a conversation.</p>
+            <a class="text-link" href="/contact">
+              Start a Conversation
+              <Icon name="arrow" size={18} class="arrow" />
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section surface-dark" aria-labelledby="topics-title">
+    <div class="container">
+      <SectionHeading eyebrow="Editorial focus" id="topics-title" title="What we write about." />
+      <ul class="topics" role="list">
+        {
+          INSIGHT_CATEGORIES.map((c, i) => (
+            <li class={`reveal-d${i % 3}`} data-reveal>
+              <h3>{c}</h3>
+              <p>{categoryText[c]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CallToAction title="Turn perspective into progress.">
+    <p>Whether you are setting direction, exploring technology or investing in capability, our offerings are designed to help you take the next step.</p>
+  </CallToAction>
+</BaseLayout>
+
+<style>
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .post-card {
+    position: relative;
+    height: 100%;
+    padding: 1.75rem;
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius);
+  }
+  .post-card__cat {
+    font-size: 0.8rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--carbon-muted);
+  }
+  .post-card h3 {
+    font-size: var(--step-1);
+  }
+  .post-card h3 a {
+    text-decoration: none;
+  }
+  .post-card h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .post-card h3 a:hover {
+    text-decoration: underline;
+  }
+  .post-card__meta {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--carbon-muted);
+  }
+  .topics {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 760px) {
+    .topics {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .topics {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .topics li {
+    padding: 1.5rem;
+    border: 1px solid var(--line-dark);
+    border-top: 3px solid var(--brand-momentum-green);
+    border-radius: var(--radius);
+    background: var(--brand-carbon);
+  }
+  .topics h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+  .topics p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--mist-muted);
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+import CallToAction from '../components/CallToAction.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TransformationJourney from '../components/TransformationJourney.astro';
+import { offerings } from '../config/services';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Our Services', href: '/services' },
+];
+---
+<BaseLayout
+  title="Explore Our Services | Amplify Intelligence"
+  description="Three complementary offerings: strategic advisory and leadership, technology and intelligent transformation, and academy and enablement, supported by eight capabilities."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero eyebrow="Our services" title="Explore Our Services" tagline="Advise. Transform. Empower." breadcrumbs={breadcrumbs} mark>
+    <p>
+      Amplify Intelligence brings together strategic advisory, technology transformation and professional enablement to help businesses and people navigate complexity, unlock opportunities and achieve sustainable progress.
+    </p>
+    <p>Our three complementary offerings are designed to address the direction, technology and capabilities required for meaningful transformation.</p>
+  </PageHero>
+
+  <section class="section surface-dark" aria-labelledby="offerings-title">
+    <div class="container">
+      <SectionHeading eyebrow="Three offerings" id="offerings-title" title="Three offerings. Eight capabilities. One purpose." />
+      <div class="grid grid-3">
+        {offerings.map((o) => <ServiceCard offering={o} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-light" aria-labelledby="architecture-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Service architecture"
+        id="architecture-title"
+        title="How our offerings fit together."
+        intro="Each offering brings a distinct set of capabilities. Together, they cover the direction, technology and capabilities that meaningful transformation requires."
+      />
+      <div class="arch" data-reveal>
+        <table>
+          <caption class="visually-hidden">Amplify Intelligence offerings and their supporting capabilities</caption>
+          <thead>
+            <tr>
+              <th scope="col">Offering</th>
+              <th scope="col">Capabilities</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              offerings.map((o) => (
+                <tr>
+                  <th scope="row">
+                    <a href={o.slug}>
+                      <span class="arch__label">{o.label}</span>
+                      <span class="arch__title">{o.title}</span>
+                    </a>
+                  </th>
+                  <td>
+                    <ul role="list">
+                      {o.capabilities.map((c) => (
+                        <li>{c}</li>
+                      ))}
+                    </ul>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-dark" aria-labelledby="journey-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Our approach"
+        id="journey-title"
+        title="Transformation with purpose."
+        intro="Meaningful transformation brings together strategic direction, intelligent technology and empowered people."
+      />
+      <TransformationJourney />
+    </div>
+  </section>
+
+  <CallToAction title="Let's amplify what's possible.">
+    <p>Every meaningful transformation begins with a conversation. Tell us where you are headed, and we will help you identify the right next step.</p>
+  </CallToAction>
+</BaseLayout>
+
+<style>
+  .arch {
+    overflow-x: auto;
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    padding: 1rem 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--carbon-muted);
+    background: var(--brand-mist);
+  }
+  tbody th,
+  tbody td {
+    padding: 1.5rem;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid var(--line-light);
+  }
+  tbody th {
+    width: 42%;
+  }
+  tbody th a {
+    display: grid;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+  tbody th a:hover .arch__title {
+    text-decoration: underline;
+  }
+  .arch__label {
+    font-size: 0.8rem;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+    color: var(--carbon-muted);
+  }
+  .arch__title {
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  td ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  td li {
+    padding: 0.4rem 0.9rem;
+    font-weight: 600;
+    border-radius: 999px;
+    background: var(--brand-graphite);
+    color: var(--brand-mist);
+    font-size: 0.92rem;
+  }
+</style>

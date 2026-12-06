@@ -1,0 +1,145 @@
+---
+import { render } from 'astro:content';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getOffering } from '../../config/services';
+import { site } from '../../config/site';
+import { formatDate, getPublishedInsights, readingTime, type Insight } from '../../lib/insights';
+import { absolute } from '../../lib/seo';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedInsights();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
+}
+
+interface Props {
+  post: Insight;
+  all: Insight[];
+}
+const { post, all } = Astro.props;
+const { Content } = await render(post);
+const path = `/insights/${post.id}`;
+const url = absolute(path);
+const related = all.filter((p) => p.id !== post.id && p.data.category === post.data.category).slice(0, 3);
+const offering = post.data.relatedOffering ? getOffering(post.data.relatedOffering) : null;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Insights', href: '/insights' },
+  { name: post.data.title, href: path },
+];
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.publishDate).toISOString(),
+  author: { '@type': 'Person', name: post.data.author },
+  publisher: { '@id': `${site.url}/#organization` },
+  mainEntityOfPage: url,
+  articleSection: post.data.category,
+  ...(post.data.image ? { image: absolute(post.data.image.src) } : {}),
+};
+const share = [
+  { label: 'Share on LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+  { label: 'Share by email', href: `mailto:?subject=${encodeURIComponent(post.data.title)}&body=${encodeURIComponent(url)}` },
+];
+---
+<BaseLayout
+  title={`${post.data.title} | Amplify Intelligence`}
+  description={post.data.description}
+  breadcrumbs={breadcrumbs}
+  structuredData={[articleLd]}
+  ogType="article"
+  image={post.data.image?.src}
+  imageAlt={post.data.imageAlt}
+>
+  <PageHero eyebrow={post.data.category} title={post.data.title} breadcrumbs={breadcrumbs}>
+    <p>{post.data.description}</p>
+    <p class="meta">
+      {post.data.author} · <time datetime={post.data.publishDate.toISOString()}>{formatDate(post.data.publishDate)}</time> · {readingTime(post.body)} min read
+    </p>
+  </PageHero>
+
+  <article class="section surface-white">
+    <div class="container">
+      {post.data.image && <img class="feature" src={post.data.image.src} width={post.data.image.width} height={post.data.image.height} alt={post.data.imageAlt ?? ''} />}
+      <div class="prose">
+        <Content />
+      </div>
+      <aside class="share" aria-label="Share this article">
+        <p>Share this article</p>
+        <ul role="list">
+          {
+            share.map((s) => (
+              <li>
+                <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                  {s.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+      {
+        offering && (
+          <aside class="offering" aria-label="Related offering">
+            <p class="eyebrow">Related offering</p>
+            <a class="text-link" href={offering.slug}>
+              {offering.title}
+              <Icon name="arrow" size={18} class="arrow" />
+            </a>
+          </aside>
+        )
+      }
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section surface-light" aria-labelledby="related-title">
+        <div class="container">
+          <h2 id="related-title">Related insights</h2>
+          <ul role="list" class="related">
+            {related.map((r) => (
+              <li>
+                <a href={`/insights/${r.id}`}>{r.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .meta {
+    font-size: 0.95rem;
+  }
+  .feature {
+    margin-bottom: 3rem;
+    border-radius: var(--radius);
+  }
+  .share,
+  .offering {
+    max-width: 46rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-light);
+  }
+  .share ul {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .share p {
+    font-weight: 700;
+  }
+  .related {
+    padding-left: 1.2em;
+  }
+</style>

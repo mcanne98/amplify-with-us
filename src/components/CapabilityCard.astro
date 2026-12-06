@@ -1,0 +1,43 @@
+---
+import type { ExpertiseArea } from '../config/services';
+interface Props {
+  area: ExpertiseArea;
+  index: number;
+}
+const { area, index } = Astro.props;
+---
+<article class:list={['capability', index ? `reveal-d${Math.min(index, 3)}` : null]} data-reveal>
+  <span class="capability__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+  <h3>{area.title}</h3>
+  <p class="capability__desc">{area.description}</p>
+  <ul class="check-list" role="list" aria-label={`${area.title} capabilities`}>
+    {area.capabilities.map((c) => <li>{c}</li>)}
+  </ul>
+</article>
+
+<style>
+  .capability {
+    height: 100%;
+    padding: clamp(1.6rem, 1.2rem + 1vw, 2.25rem);
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-top: 3px solid var(--brand-graphite);
+    border-radius: var(--radius);
+  }
+  .capability__index {
+    display: block;
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--carbon-muted);
+  }
+  .capability h3 {
+    font-size: var(--step-2);
+    margin-bottom: 0.6rem;
+  }
+  .capability__desc {
+    color: var(--carbon-muted);
+    margin-bottom: 1.5rem;
+  }
+</style>

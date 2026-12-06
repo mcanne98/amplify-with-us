@@ -1,0 +1,43 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+interface Props {
+  icon: IconName;
+  title: string;
+  text: string;
+  delay?: number;
+}
+const { icon, title, text, delay = 0 } = Astro.props;
+---
+<article class:list={['audience', delay ? `reveal-d${delay}` : null]} data-reveal>
+  <span class="audience__icon"><Icon name={icon} size={24} /></span>
+  <h3>{title}</h3>
+  <p>{text}</p>
+</article>
+
+<style>
+  .audience {
+    height: 100%;
+    padding: 1.9rem 1.6rem;
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius);
+  }
+  .audience__icon {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    margin-bottom: 1.4rem;
+    border-radius: 12px;
+    background: var(--brand-graphite);
+    color: var(--brand-momentum-green);
+  }
+  .audience h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.5rem;
+  }
+  .audience p {
+    margin: 0;
+    color: var(--carbon-muted);
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import { founderMessage } from '../config/about';
+import { emails } from '../config/site';
+---
+<section class="section surface-white founder" aria-labelledby="founder-title">
+  <div class="container founder__inner">
+    <div data-reveal>
+      <p class="eyebrow">A message from our founder</p>
+      <h2 id="founder-title">{founderMessage.heading}</h2>
+    </div>
+    <figure class="founder__quote reveal-d1" data-reveal>
+      <blockquote>
+        {founderMessage.paragraphs.map((p) => <p>{p}</p>)}
+      </blockquote>
+      <figcaption>
+        <span class="founder__name">{founderMessage.name}</span>
+        <span class="founder__title">{founderMessage.title}</span>
+        <a href={`mailto:${emails.founder}`}>{emails.founder}</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .founder__inner {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 960px) {
+    .founder__inner {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 5rem;
+    }
+  }
+  .founder__quote {
+    margin: 0;
+    position: relative;
+    padding-left: clamp(1.25rem, 0.5rem + 2vw, 2.5rem);
+    border-left: 3px solid var(--brand-momentum-green);
+  }
+  blockquote {
+    margin: 0;
+    font-size: var(--step-1);
+    line-height: 1.7;
+  }
+  blockquote p:first-child {
+    font-size: var(--step-2);
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+  figcaption {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 2rem;
+  }
+  .founder__name {
+    font-size: var(--step-1);
+    font-weight: 750;
+  }
+  .founder__title {
+    color: var(--carbon-muted);
+  }
+  figcaption a {
+    margin-top: 0.4rem;
+    font-weight: 650;
+  }
+</style>
