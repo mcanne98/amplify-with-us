@@ -1,0 +1,42 @@
+---
+import ContactDirectory from '../components/ContactDirectory.astro';
+import ContactSection from '../components/ContactSection.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { emails } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact' },
+];
+---
+<BaseLayout
+  title="Contact Us | Amplify Intelligence"
+  description="Contact Amplify Intelligence about strategic advisory, technology transformation, Academy learning, partnerships or billing. Every meaningful transformation begins with a conversation."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero eyebrow="Contact Amplify Intelligence" title="Let's amplify what's possible." breadcrumbs={breadcrumbs} mark>
+    <p>Whatever your ambition, challenge or opportunity, we are here to help you take the next step.</p>
+    <p>Every meaningful transformation begins with a conversation.</p>
+  </PageHero>
+
+  <ContactSection
+    id="send-inquiry"
+    eyebrow="Send an inquiry"
+    heading="How can we help?"
+    body="Select the reason for your inquiry and it will be directed to the right person. We will be in touch as soon as possible."
+    email={emails.founder}
+    formId="contact"
+    variant="contact"
+    button="Start a Conversation"
+    formLabel="Contact Amplify Intelligence form"
+  />
+
+  <section class="section surface-dark" aria-labelledby="directory-title">
+    <div class="container">
+      <SectionHeading eyebrow="Service contact directory" id="directory-title" title="Reach the right team directly." />
+      <ContactDirectory />
+    </div>
+  </section>
+</BaseLayout>

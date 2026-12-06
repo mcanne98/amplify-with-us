@@ -1,0 +1,67 @@
+---
+import { emails, site } from '../config/site';
+import LegalPage from '../layouts/LegalPage.astro';
+---
+<LegalPage
+  title="Terms of Use | Amplify Intelligence"
+  heading="Terms of Use"
+  path="/terms"
+  description="The terms that apply to your use of the Amplify Intelligence website at amplify-with-us.com."
+>
+  <p>
+    These Terms of Use govern your access to and use of the Amplify Intelligence website at <a href={site.url}>amplify-with-us.com</a> (the "Website"). By using the Website, you agree to these Terms. If you do not agree, please do not use the Website.
+  </p>
+
+  <h2>About the Website</h2>
+  <p>
+    The Website provides general information about Amplify Intelligence and its strategic advisory, technology transformation and professional enablement services, and allows you to contact us. Any engagement for services is governed by a separate written agreement between you and Amplify Intelligence.
+  </p>
+
+  <h2>Information only; no professional advice</h2>
+  <p>
+    Content on the Website, including any Insights articles, is provided for general information. It is not professional, legal, financial or technical advice for your particular circumstances, and you should not rely on it as such. Descriptions of intended outcomes reflect the goals of our services, not guarantees of results.
+  </p>
+
+  <h2>Acceptable use</h2>
+  <p>You agree not to:</p>
+  <ul>
+    <li>use the Website in a way that breaks any law or infringes anyone's rights;</li>
+    <li>submit false, misleading, unlawful or harmful content through our forms, or use them to send unsolicited messages;</li>
+    <li>attempt to gain unauthorized access to, disrupt, probe or overload the Website or its systems; or</li>
+    <li>use automated means to access or collect content from the Website, except as permitted by our robots.txt file.</li>
+  </ul>
+
+  <h2>Intellectual property</h2>
+  <p>
+    The Website and its content, including the Amplify Intelligence name, the Ribbon A logo, text, graphics and design, are owned by or licensed to Amplify Intelligence and protected by intellectual property laws. You may view and print pages for your personal or internal business reference. You may not copy, modify, distribute or use our name or logo without our prior written permission.
+  </p>
+
+  <h2>Links to other websites</h2>
+  <p>
+    The Website may link to websites operated by others, including the Amplify Academy platform when it becomes available. We are not responsible for the content or practices of websites we do not control, and separate terms may apply to them.
+  </p>
+
+  <h2>Disclaimer</h2>
+  <p>
+    The Website is provided "as is" and "as available". To the extent permitted by law, we make no warranties of any kind about the Website, including that it will be accurate, complete, uninterrupted or free of errors or harmful components.
+  </p>
+
+  <h2>Limitation of liability</h2>
+  <p>
+    To the extent permitted by law, Amplify Intelligence will not be liable for any indirect, incidental, special or consequential damages, or for any loss of data, profits or business, arising from your use of, or inability to use, the Website.
+  </p>
+
+  <h2>Privacy</h2>
+  <p>Our <a href="/privacy">Privacy Policy</a> explains how we handle personal information submitted through the Website.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these Terms from time to time. The "Last updated" date above shows when they were last changed. Your continued use of the Website means you accept the updated Terms.</p>
+
+  <h2>Governing law</h2>
+  <p>
+    These Terms are governed by the laws of the Canadian province in which Amplify Intelligence has its principal place of business and the federal laws of Canada applicable there, without regard to conflict-of-law rules.
+  </p>
+
+  <h2>Contact</h2>
+  <p>Questions about these Terms can be sent to <a href={`mailto:${emails.founder}`}>{emails.founder}</a>.</p>
+</LegalPage>

@@ -1,0 +1,11 @@
+---
+import AcademyPromotion from '../../components/AcademyPromotion.astro';
+import { getOffering } from '../../config/services';
+import OfferingPage from '../../layouts/OfferingPage.astro';
+---
+<OfferingPage offering={getOffering('empower')}>
+  <AcademyPromotion eyebrow="Academy platform" title="Invest in knowledge. Unlock potential." id="academy-platform-title">
+    <p class="lead">Explore our dedicated digital learning initiative, designed for individuals, professionals, leaders and organizations.</p>
+    <p>Learning modules, course content and enrolment will reside on the separate Amplify Academy platform.</p>
+  </AcademyPromotion>
+</OfferingPage>

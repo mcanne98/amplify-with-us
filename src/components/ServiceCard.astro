@@ -1,0 +1,133 @@
+---
+import type { Offering } from '../config/services';
+import { offeringCards } from '../config/services';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  offering: Offering;
+  headingLevel?: 'h2' | 'h3';
+}
+const { offering, headingLevel = 'h3' } = Astro.props;
+const card = offeringCards[offering.id];
+const icons: Record<Offering['id'], IconName> = { advise: 'compass', transform: 'layers', empower: 'growth' };
+const H = headingLevel;
+---
+<article class="service-card" data-reveal>
+  <div class="service-card__top">
+    <span class="service-card__icon"><Icon name={icons[offering.id]} size={26} /></span>
+    <span class="service-card__num" aria-hidden="true">{offering.number}</span>
+  </div>
+  <p class="service-card__label">{offering.label}</p>
+  <H class="service-card__title">{offering.title}</H>
+  <p class="service-card__tagline">{offering.tagline}</p>
+  <p class="service-card__summary">{card.summary}</p>
+  <ul class="service-card__caps" role="list" aria-label={`${offering.label} capabilities`}>
+    {offering.capabilities.map((c) => <li>{c}</li>)}
+  </ul>
+  <a class="text-link service-card__link" href={offering.slug} data-track="service_card_click" data-track-label={offering.id}>
+    {card.button}<Icon name="arrow" size={18} class="arrow" />
+  </a>
+</article>
+
+<style>
+  .service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem);
+    background: var(--brand-carbon);
+    color: var(--brand-mist);
+    border: 1px solid rgb(241 242 245 / 0.1);
+    border-radius: var(--radius);
+    --focus: var(--brand-momentum-green);
+    transition:
+      transform 0.35s var(--ease),
+      border-color 0.35s var(--ease);
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    left: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem);
+    right: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem);
+    top: 0;
+    height: 3px;
+    background: var(--brand-momentum-green);
+    transform: scaleX(0.18);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+  .service-card:hover {
+    border-color: rgb(182 237 121 / 0.4);
+  }
+  .service-card:hover::after,
+  .service-card:focus-within::after {
+    transform: scaleX(1);
+  }
+  .service-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  .service-card__icon {
+    display: grid;
+    place-items: center;
+    width: 3.1rem;
+    height: 3.1rem;
+    border-radius: 12px;
+    background: rgb(182 237 121 / 0.12);
+    color: var(--brand-momentum-green);
+  }
+  .service-card__num {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: rgb(241 242 245 / 0.14);
+    line-height: 1;
+  }
+  .service-card__label {
+    margin: 0 0 0.5rem;
+    font-size: var(--step--1);
+    font-weight: 750;
+    letter-spacing: 0.18em;
+    color: var(--brand-momentum-green);
+  }
+  .service-card__title {
+    font-size: var(--step-2);
+    margin-bottom: 0.6rem;
+  }
+  .service-card__tagline {
+    font-weight: 650;
+    color: var(--brand-mist);
+  }
+  .service-card__summary {
+    color: var(--mist-muted);
+  }
+  .service-card__caps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.25rem 0 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .service-card__caps li {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid rgb(241 242 245 / 0.2);
+    border-radius: 999px;
+  }
+  .service-card__link {
+    margin-top: auto;
+    align-self: flex-start;
+    color: var(--brand-momentum-green);
+  }
+  .service-card__link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+</style>

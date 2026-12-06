@@ -1,0 +1,60 @@
+---
+interface Props {
+  heading: string;
+  note: string;
+  outcomes: string[];
+}
+const { heading, note, outcomes } = Astro.props;
+---
+<section class="section surface-dark outcomes" aria-labelledby="outcomes-title">
+  <div class="container split">
+    <div data-reveal>
+      <p class="eyebrow">Intended outcomes</p>
+      <h2 id="outcomes-title">{heading}</h2>
+      <p class="lead">{note}</p>
+      <p class="outcomes__disclaimer">Outcomes depend on each organization's context, commitment and circumstances; they are goals we work toward together rather than guaranteed results.</p>
+    </div>
+    <ol class="outcomes__list" role="list">
+      {
+        outcomes.map((o, i) => (
+          <li data-reveal class={`reveal-d${Math.min(i, 3)}`}>
+            <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <p>{o}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .outcomes__disclaimer {
+    font-size: 0.9rem;
+    color: var(--mist-muted);
+  }
+  .outcomes__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-dark);
+  }
+  .outcomes__list li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .outcomes__list span {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--brand-momentum-green);
+  }
+  .outcomes__list p {
+    margin: 0;
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+</style>

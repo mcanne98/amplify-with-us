@@ -1,0 +1,53 @@
+---
+import { site } from '../config/site';
+import MomentumLines from './MomentumLines.astro';
+interface Props {
+  /** Closing line under the statements. */
+  closing?: string;
+  label?: string;
+}
+const { closing = site.signature, label = 'Our philosophy' } = Astro.props;
+const [enabler, advantage, outcome] = site.philosophy;
+---
+<section class="philosophy section surface-dark" aria-labelledby="philosophy-title">
+  <MomentumLines />
+  <div class="container philosophy__inner">
+    <h2 id="philosophy-title" class="eyebrow">{label}</h2>
+    <p class="philosophy__line" data-reveal>{enabler}</p>
+    <p class="philosophy__line reveal-d1" data-reveal>{advantage}</p>
+    <p class="philosophy__line philosophy__line--outcome reveal-d2" data-reveal>{outcome}</p>
+    <p class="philosophy__closing reveal-d3" data-reveal>{closing}</p>
+  </div>
+</section>
+
+<style>
+  .philosophy {
+    background: var(--graphite-deep);
+  }
+  .philosophy__inner {
+    position: relative;
+  }
+  .philosophy .eyebrow {
+    font-size: var(--step--1);
+    letter-spacing: 0.16em;
+  }
+  .philosophy__line {
+    margin: 0 0 0.15em;
+    font-size: clamp(2rem, 1.2rem + 4vw, 4.6rem);
+    font-weight: 760;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    color: rgb(241 242 245 / 0.55);
+  }
+  .philosophy__line--outcome {
+    color: var(--brand-momentum-green);
+  }
+  .philosophy__closing {
+    margin: 2.5rem 0 0;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line-dark);
+    font-size: var(--step-1);
+    font-weight: 700;
+    color: var(--brand-mist);
+  }
+</style>

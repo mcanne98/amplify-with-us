@@ -1,0 +1,153 @@
+---
+/** Shared template for /services/advise, /services/transform and /services/empower. */
+import BusinessOutcomes from '../components/BusinessOutcomes.astro';
+import CapabilityCard from '../components/CapabilityCard.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import { offerings, type Offering } from '../config/services';
+import { serviceLd } from '../lib/seo';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  offering: Offering;
+}
+const { offering: o } = Astro.props;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Our Services', href: '/services' },
+  { name: o.label.charAt(0) + o.label.slice(1).toLowerCase(), href: o.slug },
+];
+const others = offerings.filter((x) => x.id !== o.id);
+const allCapabilities = o.areas.flatMap((a) => a.capabilities);
+---
+<BaseLayout
+  title={o.seo.title}
+  description={o.seo.description}
+  breadcrumbs={breadcrumbs}
+  structuredData={[serviceLd({ name: o.title, description: o.seo.description, serviceType: o.seo.serviceType, path: o.slug, capabilities: allCapabilities })]}
+>
+  <PageHero eyebrow={`${o.number} — ${o.label}`} title={o.title} tagline={o.tagline} breadcrumbs={breadcrumbs} mark>
+    <p>{o.intro}</p>
+    <div class="btn-row" slot="actions">
+      <a class="btn" href="#contact-form" data-track="cta_click" data-track-label={`${o.id}_hero`}>
+        {o.contact.button}<Icon name="arrow" size={18} class="arrow" />
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section surface-white" aria-labelledby="overview-title">
+    <div class="container split">
+      <div data-reveal>
+        <p class="eyebrow">Overview</p>
+        <h2 id="overview-title">{o.tagline}</h2>
+      </div>
+      <div class="overview reveal-d1" data-reveal>
+        {o.overview.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-light" aria-labelledby="expertise-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Areas of expertise</p>
+        <h2 id="expertise-title">{o.areas.map((a) => a.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</h2>
+      </div>
+      <div class:list={['grid', o.areas.length === 2 ? 'grid-2' : 'grid-3']}>
+        {o.areas.map((area, i) => <CapabilityCard area={area} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <slot name="after-expertise" />
+
+  <BusinessOutcomes heading={o.outcomesHeading} note={o.outcomesNote} outcomes={o.outcomes} />
+
+  <slot />
+
+  <ContactSection
+    eyebrow={`${o.label.charAt(0) + o.label.slice(1).toLowerCase()} inquiries`}
+    heading={o.contact.heading}
+    supporting={o.contact.supporting}
+    body={o.contact.body}
+    email={o.contact.email}
+    formId={o.contact.formId}
+    options={o.contact.options}
+    optionsLabel={o.contact.optionsLabel}
+    button={o.contact.button}
+    formLabel={`${o.title} inquiry form`}
+  />
+
+  <section class="section surface-dark related" aria-labelledby="related-title">
+    <div class="container">
+      <h2 id="related-title" class="related__title">Explore our other offerings</h2>
+      <div class="grid grid-2">
+        {
+          others.map((x) => (
+            <a class="related__card" href={x.slug}>
+              <span class="related__label">
+                {x.number} — {x.label}
+              </span>
+              <span class="related__name">{x.title}</span>
+              <span class="related__tag">{x.tagline}</span>
+              <Icon name="arrow" size={22} class="arrow" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .overview :global(.lead) {
+    color: var(--brand-graphite);
+    font-weight: 550;
+  }
+  .related {
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+  }
+  .related__title {
+    font-size: var(--step-2);
+    margin-bottom: 1.75rem;
+  }
+  .related__card {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.75rem 4rem 1.75rem 1.75rem;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius);
+    background: var(--brand-carbon);
+    text-decoration: none;
+    transition: border-color 0.3s var(--ease);
+  }
+  .related__card:hover {
+    border-color: var(--brand-momentum-green);
+  }
+  .related__card :global(.arrow) {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--brand-momentum-green);
+    transition: transform 0.25s var(--ease);
+  }
+  .related__card:hover :global(.arrow) {
+    transform: translateX(4px);
+  }
+  .related__label {
+    font-size: var(--step--1);
+    font-weight: 750;
+    letter-spacing: 0.16em;
+    color: var(--brand-momentum-green);
+  }
+  .related__name {
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .related__tag {
+    color: var(--mist-muted);
+  }
+</style>

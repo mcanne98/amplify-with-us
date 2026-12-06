@@ -1,0 +1,14 @@
+---
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { MESSAGES } from '../../../shared/forms';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Inquiry received | Amplify Intelligence" description="Your inquiry has been received." noindex>
+  <PageHero eyebrow="Inquiry received" title="Thank you.">
+    <p>{MESSAGES.success}</p>
+    <div class="btn-row" slot="actions">
+      <a class="btn" href="/">Return to the homepage<Icon name="arrow" size={18} class="arrow" /></a>
+    </div>
+  </PageHero>
+</BaseLayout>
