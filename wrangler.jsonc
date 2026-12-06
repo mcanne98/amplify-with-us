@@ -2,16 +2,40 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "amplify-with-us",
   "compatibility_date": "2026-12-06",
-  // Static site: everything in ./public is served as-is.
+  // worker-mailer (SMTP over Cloudflare TCP sockets) needs Node.js compatibility.
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The Worker handles /api/contact, canonical-host redirects, security headers and
+  // robots.txt; everything else is served from the Astro build in ./dist.
+  "main": "worker/index.ts",
+  "build": { "command": "npm run build" },
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "not_found_handling": "404-page"
   },
+
   // Custom domains are attached on every deploy.
   "routes": [
     { "pattern": "amplify-with-us.com", "custom_domain": true },
     { "pattern": "www.amplify-with-us.com", "custom_domain": true }
   ],
   "workers_dev": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+
+  // Non-secret configuration. Secrets (SMTP_USER, SMTP_PASSWORD, TURNSTILE_SECRET_KEY)
+  // are set with `wrangler secret put` and never committed. See docs/CONTACT_FORMS.md.
+  "vars": {
+    "SITE_URL": "https://amplify-with-us.com",
+    "SMTP_HOST": "smtppro.zohocloud.ca",
+    "SMTP_PORT": "465",
+    "CONTACT_FROM_NAME": "Amplify Intelligence Website"
+  },
+
+  // Abuse prevention for /api/contact (per client IP, and per visitor email for acknowledgments).
+  "ratelimits": [
+    { "name": "CONTACT_IP_LIMITER", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "ACK_EMAIL_LIMITER", "namespace_id": "4102", "simple": { "limit": 1, "period": 60 } }
+  ]
 }
