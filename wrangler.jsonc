@@ -30,7 +30,8 @@
     "SITE_URL": "https://amplify-with-us.com",
     "SMTP_HOST": "smtppro.zohocloud.ca",
     "SMTP_PORT": "465",
-    "CONTACT_FROM_NAME": "Amplify Intelligence Website"
+    "CONTACT_FROM_NAME": "Amplify Intelligence Website",
+    "CONTACT_FROM_EMAIL": "founder@amplify-with-us.com"
   },
 
   // Abuse prevention for /api/contact (per client IP, and per visitor email for acknowledgments).
@@ -47,7 +48,8 @@
       "SITE_URL": "https://amplify-with-us.com",
       "SMTP_HOST": "smtppro.zohocloud.ca",
       "SMTP_PORT": "465",
-      "CONTACT_FROM_NAME": "Amplify Intelligence Website (Preview)"
+      "CONTACT_FROM_NAME": "Amplify Intelligence Website (Preview)",
+      "CONTACT_FROM_EMAIL": "founder@amplify-with-us.com"
     },
     "ratelimits": [
       { "name": "CONTACT_IP_LIMITER", "namespace_id": "4201", "simple": { "limit": 5, "period": 60 } },
