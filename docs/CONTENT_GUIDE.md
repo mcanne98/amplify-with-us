@@ -34,6 +34,14 @@ Content is kept in typed configuration files so copy can be updated without touc
 
 ## Insights
 
+> **Currently hidden (not ready to publish).** The pages are kept in `src/pages/_insights.astro` and `src/pages/_insights/[slug].astro`; Astro does not build files whose names start with `_`, so `/insights` returns 404 and nothing links to it.
+>
+> **To publish Insights:**
+> 1. `git mv src/pages/_insights.astro src/pages/insights.astro` and `git mv src/pages/_insights src/pages/insights`.
+> 2. Add `{ label: 'Insights', href: '/insights' }` back to `primaryNav` (before Contact) and `footerNav.company` in `src/config/navigation.ts`.
+> 3. In `src/pages/sitemap.xml.ts`, add `'/insights'` to `STATIC_ROUTES` and add published articles from `getPublishedInsights()` (see the comment there).
+> 4. Run `npm run verify && npm run lint`.
+
 Articles are Markdown files in `src/content/insights/` (schema in `src/content.config.ts`):
 
 ```markdown

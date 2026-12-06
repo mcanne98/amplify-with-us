@@ -25,9 +25,8 @@ src/
   config/        site.ts (brand, emails, Academy URL), navigation.ts, services.ts, about.ts, legal.ts
   components/    Header, Footer, BrandLogo, ServiceCard, ContactForm, TransformationJourney, ...
   layouts/       BaseLayout (SEO + JSON-LD), OfferingPage, LegalPage
-  pages/         /, /about, /services, /services/{advise,transform,empower}, /academy, /insights,
-                 /insights/[slug], /contact, /contact/{received,unsuccessful}, /privacy, /terms, 404, sitemap.xml
-  content/insights/   Markdown articles (none published yet)
+  pages/         /, /about, /services, /services/{advise,transform,empower}, /academy, /contact, /contact/{received,unsuccessful}, /privacy, /terms, 404, sitemap.xml
+  content/insights/   Markdown articles (Insights section hidden: pages in pages/_insights*)
   scripts/       site.ts (reveal, year), contact-form.ts, analytics.ts
   styles/        global.css (design tokens)
 shared/forms.ts  Form options, limits and messages shared by the site and the Worker (no addresses)

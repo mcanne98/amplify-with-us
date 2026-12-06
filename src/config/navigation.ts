@@ -20,7 +20,7 @@ export const primaryNav: NavItem[] = [
     ],
   },
   { label: 'Academy', href: academyHref, external: academyIsExternal },
-  { label: 'Insights', href: '/insights' },
+  // Insights is hidden until it is ready to publish (see docs/CONTENT_GUIDE.md#insights).
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -29,7 +29,6 @@ export const footerNav = {
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },
     { label: 'Our Services', href: '/services' },
-    { label: 'Insights', href: '/insights' },
     { label: 'Contact', href: '/contact' },
   ],
   services: [
