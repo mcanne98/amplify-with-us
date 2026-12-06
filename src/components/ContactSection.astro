@@ -1,0 +1,82 @@
+---
+import type { FormId } from '../../shared/forms';
+import ContactForm from './ContactForm.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading: string;
+  supporting?: string;
+  body: string;
+  email: string;
+  formId: FormId;
+  variant?: 'service' | 'founder' | 'contact';
+  options?: readonly string[];
+  optionsLabel?: string;
+  button: string;
+  formLabel: string;
+}
+const { id = 'contact-form', eyebrow = 'Start a conversation', heading, supporting, body, email, formId, variant = 'service', options, optionsLabel, button, formLabel } = Astro.props;
+---
+<section class="section surface-light contact-section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="container split">
+    <div class="contact-section__intro" data-reveal>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id={`${id}-title`}>{heading}</h2>
+      {supporting && <p class="contact-section__supporting">{supporting}</p>}
+      <p class="lead">{body}</p>
+      <div class="contact-section__email">
+        <span class="contact-section__email-icon"><Icon name="mail" size={20} /></span>
+        <div>
+          <p>Prefer email?</p>
+          <a href={`mailto:${email}`}>{email}</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-section__form" data-reveal>
+      <ContactForm formId={formId} variant={variant} options={options} optionsLabel={optionsLabel} button={button} fallbackEmail={email} label={formLabel} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section__supporting {
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .contact-section__email {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-light);
+  }
+  .contact-section__email p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--carbon-muted);
+  }
+  .contact-section__email a {
+    font-weight: 700;
+    word-break: break-word;
+  }
+  .contact-section__email-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--brand-graphite);
+    color: var(--brand-momentum-green);
+  }
+  .contact-section__form {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-radius: calc(var(--radius) * 1.2);
+    box-shadow: 0 30px 60px -40px rgb(25 29 38 / 0.35);
+  }
+</style>

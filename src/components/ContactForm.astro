@@ -1,0 +1,353 @@
+---
+/**
+ * Reusable, accessible contact form. Posts to the Worker at /api/contact, which validates the
+ * submission and routes it server-side; recipients are never part of the form.
+ * Works without JavaScript (native POST + redirect), enhanced with inline validation and states.
+ */
+import { CONTACT_CATEGORIES, HONEYPOT_FIELD, LIMITS, MESSAGES, type FormId } from '../../shared/forms';
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+import { routePath } from '../lib/seo';
+
+interface Props {
+  formId: FormId;
+  /** service: first/last name, role, area of interest. founder: full name, reason. contact: category + optional invoice. */
+  variant?: 'service' | 'founder' | 'contact';
+  options?: readonly string[];
+  optionsLabel?: string;
+  button: string;
+  /** Direct address shown in error states. */
+  fallbackEmail: string;
+  /** Form title for assistive technology. */
+  label: string;
+}
+
+const { formId, variant = 'service', options = [], optionsLabel = 'Area of interest', button, fallbackEmail, label } = Astro.props;
+const p = `cf-${formId}`;
+const sourcePage = routePath(Astro.url);
+const choices = variant === 'contact' ? CONTACT_CATEGORIES.map((c) => ({ value: c.value, label: c.label })) : options.map((o) => ({ value: o, label: o }));
+const selectLabel = variant === 'contact' ? 'Inquiry category' : optionsLabel;
+---
+<div class="contact-form" data-contact-form-root>
+  <form
+    method="post"
+    action="/api/contact"
+    aria-label={label}
+    data-contact-form
+    data-form-id={formId}
+    data-fallback-email={fallbackEmail}
+    data-messages={JSON.stringify(MESSAGES)}
+  >
+    <input type="hidden" name="formId" value={formId} />
+    <input type="hidden" name="sourcePage" value={sourcePage} />
+
+    <div class="hp" aria-hidden="true">
+      <label for={`${p}-${HONEYPOT_FIELD}`}>Leave this field empty</label>
+      <input type="text" id={`${p}-${HONEYPOT_FIELD}`} name={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="form-note">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+    <div class="form-error-summary" role="alert" tabindex="-1" hidden data-error-summary></div>
+
+    <div class="fields">
+      {
+        variant === 'founder' ? (
+          <div class="field field--full">
+            <label for={`${p}-fullName`}>Full name <span class="req" aria-hidden="true">*</span></label>
+            <input id={`${p}-fullName`} name="fullName" type="text" autocomplete="name" required maxlength={LIMITS.name * 2} aria-describedby={`${p}-fullName-error`} />
+            <p class="field-error" id={`${p}-fullName-error`} data-error-for="fullName" />
+          </div>
+        ) : (
+          <>
+            <div class="field">
+              <label for={`${p}-firstName`}>First name <span class="req" aria-hidden="true">*</span></label>
+              <input id={`${p}-firstName`} name="firstName" type="text" autocomplete="given-name" required maxlength={LIMITS.name} aria-describedby={`${p}-firstName-error`} />
+              <p class="field-error" id={`${p}-firstName-error`} data-error-for="firstName" />
+            </div>
+            <div class="field">
+              <label for={`${p}-lastName`}>Last name <span class="req" aria-hidden="true">*</span></label>
+              <input id={`${p}-lastName`} name="lastName" type="text" autocomplete="family-name" required maxlength={LIMITS.name} aria-describedby={`${p}-lastName-error`} />
+              <p class="field-error" id={`${p}-lastName-error`} data-error-for="lastName" />
+            </div>
+          </>
+        )
+      }
+
+      <div class="field field--full">
+        <label for={`${p}-email`}>Email address <span class="req" aria-hidden="true">*</span></label>
+        <input id={`${p}-email`} name="email" type="email" autocomplete="email" inputmode="email" required maxlength={LIMITS.email} aria-describedby={`${p}-email-error`} />
+        <p class="field-error" id={`${p}-email-error`} data-error-for="email" />
+      </div>
+
+      <div class:list={['field', { 'field--full': variant === 'founder' }]}>
+        <label for={`${p}-organization`}>{variant === 'founder' ? 'Organization' : 'Company or organization'} <span class="opt">(optional)</span></label>
+        <input id={`${p}-organization`} name="organization" type="text" autocomplete="organization" maxlength={LIMITS.organization} aria-describedby={`${p}-organization-error`} />
+        <p class="field-error" id={`${p}-organization-error`} data-error-for="organization" />
+      </div>
+
+      {
+        variant !== 'founder' && (
+          <div class="field">
+            <label for={`${p}-role`}>Job title or role <span class="opt">(optional)</span></label>
+            <input id={`${p}-role`} name="role" type="text" autocomplete="organization-title" maxlength={LIMITS.role} aria-describedby={`${p}-role-error`} />
+            <p class="field-error" id={`${p}-role-error`} data-error-for="role" />
+          </div>
+        )
+      }
+
+      <div class="field field--full">
+        <label for={`${p}-interest`}>{selectLabel} <span class="req" aria-hidden="true">*</span></label>
+        <div class="select">
+          <select id={`${p}-interest`} name="interest" required aria-describedby={`${p}-interest-error`} data-category-select={variant === 'contact' ? '' : undefined}>
+            <option value="">Please select…</option>
+            {choices.map((c) => <option value={c.value}>{c.label}</option>)}
+          </select>
+          <Icon name="chevron" size={18} />
+        </div>
+        <p class="field-error" id={`${p}-interest-error`} data-error-for="interest" />
+      </div>
+
+      {
+        variant === 'contact' && (
+          <div class="field field--full" data-billing-only>
+            <label for={`${p}-invoice`}>
+              Invoice reference <span class="opt">(optional, billing inquiries only)</span>
+            </label>
+            <input id={`${p}-invoice`} name="invoice" type="text" maxlength={LIMITS.invoice} aria-describedby={`${p}-invoice-hint ${p}-invoice-error`} />
+            <p class="field-hint" id={`${p}-invoice-hint`}>Please do not include card numbers, banking details or other payment information.</p>
+            <p class="field-error" id={`${p}-invoice-error`} data-error-for="invoice" />
+          </div>
+        )
+      }
+
+      <div class="field field--full">
+        <label for={`${p}-message`}>Message <span class="req" aria-hidden="true">*</span></label>
+        <textarea id={`${p}-message`} name="message" rows="6" required minlength={LIMITS.messageMin} maxlength={LIMITS.message} aria-describedby={`${p}-message-error`} />
+        <p class="field-error" id={`${p}-message-error`} data-error-for="message" />
+      </div>
+
+      <div class="field field--full field--check">
+        <input id={`${p}-privacy`} name="privacy" type="checkbox" required aria-describedby={`${p}-privacy-error`} />
+        <label for={`${p}-privacy`}>
+          I acknowledge the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a> and agree to be contacted regarding this inquiry. <span class="req" aria-hidden="true">*</span>
+        </label>
+        <p class="field-error" id={`${p}-privacy-error`} data-error-for="privacy" />
+      </div>
+
+      {site.turnstileSiteKey && (
+        <div class="field field--full">
+          <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-theme="light" data-size="flexible" />
+        </div>
+      )}
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn--dark" data-submit>
+        <span data-submit-label>{button}</span>
+        <Icon name="arrow" size={18} class="arrow" />
+      </button>
+      <p class="form-status" role="status" aria-live="polite" data-status></p>
+    </div>
+
+  </form>
+
+  <div class="form-success" tabindex="-1" hidden data-success>
+    <span class="form-success__icon" aria-hidden="true"><Icon name="arrow" size={22} /></span>
+    <h3>Thank you.</h3>
+    <p>{MESSAGES.success}</p>
+  </div>
+</div>
+
+{site.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  import '../scripts/contact-form';
+</script>
+
+<style>
+  .contact-form {
+    --focus: var(--brand-graphite);
+    color: var(--brand-graphite);
+  }
+  form {
+    position: relative;
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-note {
+    margin: 0 0 1.25rem;
+    font-size: 0.88rem;
+    color: var(--carbon-muted);
+  }
+  .fields {
+    display: grid;
+    gap: 1.15rem 1rem;
+  }
+  @media (min-width: 640px) {
+    .fields {
+      grid-template-columns: 1fr 1fr;
+    }
+    .field--full {
+      grid-column: 1 / -1;
+    }
+  }
+  .field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 650;
+  }
+  .req {
+    color: #8a2a1c;
+  }
+  .opt {
+    font-weight: 500;
+    color: var(--carbon-muted);
+  }
+  input[type='text'],
+  input[type='email'],
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid #b8bdc7;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--brand-graphite);
+    font: inherit;
+    font-size: 1rem;
+    transition:
+      border-color 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+  textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+  input:hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--brand-slate);
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--brand-graphite);
+    box-shadow:
+      0 0 0 3px var(--white),
+      0 0 0 5px var(--brand-graphite);
+  }
+  [aria-invalid='true'] {
+    border-color: #b3261e !important;
+  }
+  .select {
+    position: relative;
+  }
+  .select select {
+    appearance: none;
+    padding-right: 2.6rem;
+  }
+  .select :global(svg) {
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .field-hint {
+    margin: 0.35rem 0 0;
+    font-size: 0.85rem;
+    color: var(--carbon-muted);
+  }
+  .field-error {
+    margin: 0.35rem 0 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #b3261e;
+  }
+  .field-error:empty {
+    display: none;
+  }
+  .field-error::before {
+    content: '⚠ ';
+  }
+  .field--check {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .field--check input {
+    width: 1.3rem;
+    height: 1.3rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--brand-graphite);
+  }
+  .field--check label {
+    margin: 0;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .field--check .field-error {
+    grid-column: 2;
+  }
+  .form-error-summary {
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.15rem;
+    border-left: 4px solid #b3261e;
+    background: #fdf1f0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .form-error-summary :global(a) {
+    font-weight: 700;
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+  .form-status {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .form-status[data-state='error'] {
+    color: #b3261e;
+  }
+  .form-success {
+    padding: 2rem;
+    border-radius: var(--radius);
+    background: var(--brand-graphite);
+    color: var(--brand-mist);
+  }
+  .form-success h3 {
+    font-size: var(--step-2);
+    margin-bottom: 0.5rem;
+  }
+  .form-success p {
+    margin: 0;
+    color: var(--mist-muted);
+  }
+  .form-success__icon {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--brand-momentum-green);
+    color: var(--brand-graphite);
+    transform: rotate(-24deg);
+  }
+</style>
