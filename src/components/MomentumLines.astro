@@ -1,0 +1,49 @@
+---
+/** Decorative diagonal lines that echo the Ribbon A's upward arrow. */
+interface Props {
+  class?: string;
+  tone?: 'dark' | 'light';
+}
+const { class: className, tone = 'dark' } = Astro.props;
+---
+<svg class:list={['momentum', `momentum--${tone}`, className]} viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d="M-20 560 L820 140" />
+  <path d="M60 600 L820 220" />
+  <path d="M140 640 L820 300" />
+  <path class="accent" d="M-20 500 L820 80" />
+</svg>
+
+<style>
+  .momentum {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .momentum path {
+    fill: none;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .momentum--dark path {
+    stroke: rgb(241 242 245 / 0.07);
+  }
+  .momentum--light path {
+    stroke: rgb(25 29 38 / 0.07);
+  }
+  .momentum path.accent {
+    stroke: rgb(182 237 121 / 0.35);
+    stroke-dasharray: 6 10;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .momentum path.accent {
+      animation: drift 18s linear infinite;
+    }
+  }
+  @keyframes drift {
+    to {
+      stroke-dashoffset: -320;
+    }
+  }
+</style>

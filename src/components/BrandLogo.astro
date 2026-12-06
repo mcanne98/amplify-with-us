@@ -1,0 +1,58 @@
+---
+/**
+ * Ribbon A symbol + Amplify Intelligence wordmark lockup.
+ * The symbol is the approved artwork (public/brand), never redrawn or recoloured in CSS.
+ * Variant by background: mist (dark surfaces/nav/footer), momentum-green (dark hero/signature),
+ * graphite or carbon (light surfaces), slate (secondary graphics).
+ */
+export type LogoVariant = 'graphite' | 'momentum-green' | 'mist' | 'slate' | 'carbon';
+interface Props {
+  variant?: LogoVariant;
+  /** Rendered symbol height in CSS px (artwork ratio 282:210 is preserved). */
+  height?: number;
+  wordmark?: boolean;
+  href?: string | null;
+  class?: string;
+  /** Eager-load above the fold. */
+  priority?: boolean;
+}
+const { variant = 'mist', height = 36, wordmark = true, href = '/', class: className, priority = false } = Astro.props;
+const width = Math.round((height * 282) / 210);
+const src = `/brand/ribbon-a-${variant}.webp`;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class:list={['brand-logo', className]} href={href ?? undefined} aria-label={href ? 'Amplify Intelligence — home' : undefined}>
+  <img
+    src={src}
+    width={width}
+    height={height}
+    alt={wordmark ? '' : 'Amplify Intelligence Ribbon A logo'}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={priority ? 'high' : undefined}
+  />
+  {wordmark && <span class="brand-logo__word">Amplify <span>Intelligence</span></span>}
+</Tag>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand-logo img {
+    flex: none;
+  }
+  .brand-logo__word {
+    font-size: 1.12rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .brand-logo__word span {
+    font-weight: 500;
+  }
+</style>
